@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usman Qureshi – AI Automation Developer</title>
+<meta name="description" content="I build AI systems that replace manual work. n8n, Python, WordPress and SEO automation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eaf0fb; --ink:#0f1b33; --muted:#51607f; --accent:#3a5bff; --accent2:#12b5a6;
+  --glass-a:rgba(255,255,255,.62); --glass-b:rgba(255,255,255,.2);
+  --edge:rgba(255,255,255,.75); --edge-in:rgba(255,255,255,.95); --shadow:rgba(36,56,120,.14);
+  --o1:#9db6ff; --o2:#a6e6dd; --o3:#ffd8c8; --o4:#d9ccff;
+  --r:28px;
+  --head:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'Figtree','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1224; --ink:#eef2ff; --muted:#a3b0d0; --accent:#8aa2ff; --accent2:#4fe0cf;
+    --glass-a:rgba(255,255,255,.12); --glass-b:rgba(255,255,255,.03);
+    --edge:rgba(255,255,255,.2); --edge-in:rgba(255,255,255,.35); --shadow:rgba(0,0,0,.45);
+    --o1:#3548b8; --o2:#0c7a72; --o3:#6e3b58; --o4:#5638a8;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1224; --ink:#eef2ff; --muted:#a3b0d0; --accent:#8aa2ff; --accent2:#4fe0cf;
+  --glass-a:rgba(255,255,255,.12); --glass-b:rgba(255,255,255,.03);
+  --edge:rgba(255,255,255,.2); --edge-in:rgba(255,255,255,.35); --shadow:rgba(0,0,0,.45);
+  --o1:#3548b8; --o2:#0c7a72; --o3:#6e3b58; --o4:#5638a8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:12px}
+
+/* background orbs */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;animation:drift 26s ease-in-out infinite alternate}
+.orb.a{width:46vw;height:46vw;left:-10vw;top:-8vw;background:var(--o1)}
+.orb.b{width:38vw;height:38vw;right:-8vw;top:18vh;background:var(--o2);animation-delay:-8s}
+.orb.c{width:34vw;height:34vw;left:22vw;bottom:-14vw;background:var(--o3);animation-delay:-14s}
+.orb.d{width:26vw;height:26vw;right:20vw;bottom:10vh;background:var(--o4);animation-delay:-4s}
+@keyframes drift{to{transform:translate(6vw,5vh) scale(1.12)}}
+
+/* liquid glass */
+.glass{
+  position:relative;border-radius:var(--r);
+  background:linear-gradient(140deg,var(--glass-a),var(--glass-b));
+  -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+  border:1px solid var(--edge);
+  box-shadow:inset 0 1.5px 0 var(--edge-in),inset 0 -1px 0 var(--edge),inset 1px 0 0 var(--edge),0 18px 50px -12px var(--shadow);
+  overflow:hidden;
+}
+.glass::before{ /* specular highlight that follows the pointer */
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(260px circle at var(--mx,20%) var(--my,0%),rgba(255,255,255,.45),transparent 60%);
+  opacity:.55;transition:opacity .3s;
+}
+.glass > *{position:relative}
+
+.wrap{width:min(1120px,92vw);margin:0 auto}
+section{padding:80px 0}
+h1,h2,h3{font-family:var(--head);line-height:1.08;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,4.2vw,3rem);font-weight:700;margin-bottom:12px}
+.lead{color:var(--muted);max-width:56ch;margin-bottom:36px}
+
+/* nav */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:20;width:min(760px,94vw);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px 8px 20px;border-radius:999px}
+.logo{font-family:var(--head);font-weight:800;font-size:1.05rem}
+.links{display:flex;gap:2px}
+.links a{padding:8px 14px;border-radius:999px;font-size:.92rem;font-weight:500;color:var(--muted);transition:background .2s,color .2s}
+.links a:hover{background:rgba(255,255,255,.35);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;font:600 .98rem var(--body);cursor:pointer;border:0;transition:transform .2s,box-shadow .2s}
+.btn.primary{background:linear-gradient(135deg,var(--accent),#6a7dff);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 26px -8px var(--accent)}
+.btn.primary:hover{transform:translateY(-2px)}
+.btn.ghost{background:linear-gradient(140deg,var(--glass-a),var(--glass-b));color:var(--ink);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--edge-in);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.btn.ghost:hover{transform:translateY(-2px)}
+.theme{width:38px;height:38px;border-radius:50%;border:1px solid var(--edge);background:var(--glass-a);cursor:pointer;color:var(--ink);font-size:1rem}
+
+/* hero */
+.hero{padding-top:150px;padding-bottom:60px}
+.hero h1{font-size:clamp(2.6rem,7vw,5.2rem);font-weight:800;max-width:15ch}
+.hero p{font-size:1.15rem;color:var(--muted);max-width:52ch;margin:22px 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px;max-width:560px}
+.stat{padding:18px 20px;border-radius:22px}
+.stat b{display:block;font:800 2rem var(--head);letter-spacing:-.03em}
+.stat span{font-size:.88rem;color:var(--muted)}
+
+/* flow */
+.flow{margin-top:56px;padding:28px}
+.flow h3{font-size:1.05rem;margin-bottom:4px}
+.flow small{color:var(--muted)}
+.nodes{display:flex;align-items:center;gap:0;margin-top:22px;overflow-x:auto;padding:6px 2px 10px}
+.node{flex:0 0 auto;padding:12px 18px;border-radius:16px;font-weight:600;font-size:.92rem;white-space:nowrap;
+  background:rgba(255,255,255,.35);border:1px solid var(--edge);animation:fire 9s infinite;animation-delay:calc(var(--i)*1.2s)}
+.wire{flex:1 0 22px;height:2px;min-width:22px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:.5;border-radius:2px}
+@keyframes fire{
+  0%,16%,100%{background:rgba(255,255,255,.35);box-shadow:none;transform:none}
+  4%,10%{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 8px 24px -6px var(--accent);transform:translateY(-3px)}
+}
+
+/* cards */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{padding:28px}
+.card h3{font-size:1.25rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.97rem}
+.icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px;font-size:1.3rem;
+  background:linear-gradient(135deg,rgba(255,255,255,.6),rgba(255,255,255,.12));border:1px solid var(--edge)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{padding:4px 12px;border-radius:999px;font-size:.8rem;font-weight:600;color:var(--accent);background:rgba(120,140,255,.14);border:1px solid rgba(120,140,255,.28)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.skill{padding:26px}
+.skill h3{font-size:1.1rem;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:7px 14px;border-radius:999px;font-size:.88rem;font-weight:500;background:rgba(255,255,255,.3);border:1px solid var(--edge)}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.projects .card{transition:transform .25s}
+.projects .card:hover{transform:translateY(-4px)}
+.projects .big{grid-column:span 2}
+
+/* experience */
+.timeline{display:grid;gap:16px;position:relative}
+.job{padding:24px 28px;display:grid;grid-template-columns:210px 1fr;gap:20px}
+.job h3{font-size:1.1rem}
+.job p{color:var(--muted)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
+form{padding:32px;display:grid;gap:14px}
+label{font-weight:600;font-size:.9rem;display:grid;gap:6px}
+input,textarea{font:inherit;color:var(--ink);padding:14px 16px;border-radius:16px;border:1px solid var(--edge);background:rgba(255,255,255,.35);resize:vertical;width:100%}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+.direct{padding:32px;display:flex;flex-direction:column;gap:14px}
+.direct a.line{display:block;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.3);border:1px solid var(--edge);word-break:break-word}
+.direct a.line span{display:block;font-size:.8rem;color:var(--muted)}
+.direct a.line:hover{background:rgba(255,255,255,.5)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+footer{padding:30px 0 50px;text-align:center;color:var(--muted);font-size:.88rem}
+
+@media (max-width:900px){
+  .grid3,.skills,.projects{grid-template-columns:1fr 1fr}
+  .projects .big{grid-column:span 2}
+  .contact{grid-template-columns:1fr}
+  .job{grid-template-columns:1fr;gap:6px}
+}
+@media (max-width:620px){
+  .links{display:none}
+  .grid3,.skills,.projects{grid-template-columns:1fr}
+  .projects .big{grid-column:auto}
+  .stats{grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .stat{padding:14px}.stat b{font-size:1.5rem}
+  section{padding:56px 0}
+  .nodes{flex-direction:column;align-items:stretch;overflow:visible}
+  .wire{width:2px;height:18px;min-height:18px;flex:none;margin:0 auto}
+  .node{text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .orb,.node{animation:none}html{scroll-behavior:auto}
+}
+
+/* ===== refined color + motion ===== */
+:root{--c:var(--accent);--on:#fff;--ease:cubic-bezier(.2,.7,.2,1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--on:#0c1224}}
+:root[data-theme="dark"]{--on:#0c1224}
+.orb{opacity:.55}
+.btn.primary{color:var(--on)}
+.tag{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);border-color:color-mix(in srgb,var(--accent) 24%,transparent)}
+.icon{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+h2::after{content:"";display:block;width:40px;height:3px;margin-top:12px;border-radius:3px;background:var(--accent);transform-origin:left}
+.card:hover,.skill:hover{box-shadow:inset 0 1.5px 0 var(--edge-in),inset 0 -1px 0 var(--edge),0 22px 48px -18px color-mix(in srgb,var(--accent) 40%,transparent)}
+.links a[aria-current]{background:rgba(255,255,255,.4);color:var(--ink)}
+
+/* hero: one staggered entrance on load */
+.hero .wrap>*{animation:rise .9s var(--ease) backwards}
+.hero .wrap>:nth-child(2){animation-delay:.1s}.hero .wrap>:nth-child(3){animation-delay:.2s}
+.hero .wrap>:nth-child(4){animation-delay:.3s}.hero .wrap>:nth-child(5){animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+
+/* scroll reveal: keyframes with backwards fill, so hover styles are never overridden */
+.rv{opacity:0}
+.rv.in{opacity:1;animation:rise .8s var(--ease) var(--d,0s) backwards}
+h2.rv::after{transform:scaleX(0);transition:transform .9s var(--ease) .25s}
+h2.rv.in::after{transform:none}
+
+/* flow: each node lights up, then the wire to the next one fills */
+.node{border-color:var(--edge)}
+@keyframes fire{
+  0%,18%,100%{box-shadow:none;transform:none}
+  4%,12%{background:var(--accent);color:var(--on);box-shadow:0 8px 22px -8px var(--accent);transform:translateY(-2px)}
+}
+.wire{position:relative;overflow:hidden;opacity:1;background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.wire::after{content:"";position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(0);opacity:0;animation:fill 9s infinite;animation-delay:calc(var(--i)*1.2s)}
+.nodes .wire:nth-child(2){--i:0}.nodes .wire:nth-child(4){--i:1}.nodes .wire:nth-child(6){--i:2}.nodes .wire:nth-child(8){--i:3}.nodes .wire:nth-child(10){--i:4}
+@keyframes fill{
+  0%,4%{opacity:1;transform:scaleX(0)}
+  11%,18%{opacity:1;transform:scaleX(1)}
+  26%{opacity:0;transform:scaleX(1)}
+  26.1%,100%{opacity:0;transform:scaleX(0)}
+}
+@keyframes fillY{
+  0%,4%{opacity:1;transform:scaleY(0)}
+  11%,18%{opacity:1;transform:scaleY(1)}
+  26%{opacity:0;transform:scaleY(1)}
+  26.1%,100%{opacity:0;transform:scaleY(0)}
+}
+@media (max-width:620px){.wire::after{transform-origin:top;animation-name:fillY}}
+
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:30;transform-origin:0 50%;transform:scaleX(0);background:var(--accent)}
+@media (prefers-reduced-motion:reduce){
+  .hero .wrap>*,.rv.in,.node,.wire::after{animation:none}
+  .rv{opacity:1}
+}
+
+/* ===== smoother interface + extra motion ===== */
+body{transition:background-color .5s ease,color .5s ease}
+.bg{animation:fadein 1.8s ease both}
+@keyframes fadein{from{opacity:0}}
+.orb{translate:calc(var(--px,0)*var(--k,1)*1px) calc((var(--py,0) + var(--sy,0))*var(--k,1)*1px)}
+.orb.a{--k:1}.orb.b{--k:-.7}.orb.c{--k:.5}.orb.d{--k:-1.2}
+
+nav{transition:width .6s var(--ease),top .5s var(--ease),padding .5s var(--ease)}
+nav.scrolled{width:min(660px,92vw);top:10px;padding-top:5px;padding-bottom:5px}
+
+/* headline: words rise out of a mask, one after another */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.w>span{display:inline-block;animation:word 1.1s var(--ease) backwards;animation-delay:calc(var(--w)*80ms + 150ms)}
+@keyframes word{from{transform:translateY(108%)}}
+.hero h1.split{animation:none}
+
+/* buttons, chips, inputs: eased, with press feedback */
+.btn{transition:transform .3s var(--ease),box-shadow .3s var(--ease),translate .4s var(--ease)}
+.btn:active{transform:scale(.97)}
+.chip{transition:transform .35s var(--ease),background .35s var(--ease)}
+.chip:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.links a{transition:background .35s var(--ease),color .35s var(--ease)}
+input,textarea{transition:border-color .3s,box-shadow .3s,background .3s}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);background:rgba(255,255,255,.55);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 20%,transparent)}
+.direct a.line{transition:background .3s,transform .35s var(--ease)}
+.direct a.line:hover{transform:translateX(4px)}
+
+/* cards: smooth 3D tilt that follows the pointer */
+.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));
+  transition:transform .6s var(--ease),box-shadow .4s var(--ease);will-change:transform}
+.tilt.moving{transition:transform .12s linear,box-shadow .4s var(--ease)}
+.tilt:hover{--ty:-4px}
+.projects .card.tilt:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px))}
+
+@media (prefers-reduced-motion:reduce){
+  .w>span,.bg{animation:none}.orb{translate:none}.tilt{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i class="orb a"></i><i class="orb b"></i><i class="orb c"></i><i class="orb d"></i></div>
+
+<nav class="glass" aria-label="Main">
+  <a class="logo" href="#top">Usman Qureshi</a>
+  <div class="links">
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <button class="theme" id="theme" aria-label="Toggle light and dark theme">◐</button>
+    <a class="btn primary" href="#contact" style="padding:9px 20px">Hire me</a>
+  </div>
+</nav>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <h1>I build AI systems that replace manual work.</h1>
+    <p>3+ years building automation for content, data, and operations, plus 2 years of WordPress development and SEO. I design fast, reliable workflows that save hours daily and scale your output.</p>
+    <div class="cta">
+      <a class="btn primary" href="#contact">Hire me</a>
+      <a class="btn ghost" href="#projects">View work</a>
+    </div>
+    <div class="stats">
+      <div class="stat glass"><b data-n="3">3+</b><span>Years</span></div>
+      <div class="stat glass"><b data-n="20">20+</b><span>Projects</span></div>
+      <div class="stat glass"><b data-n="10">10x</b><span>Time saved</span></div>
+    </div>
+
+    <div class="flow glass">
+      <h3>Example n8n flow</h3>
+      <small>Keywords in, published WordPress article out.</small>
+      <div class="nodes" role="img" aria-label="Flow: Trigger, Fetch Keywords, AI Generate, Format, WordPress Publish, Log">
+        <div class="node" style="--i:0">Trigger</div><div class="wire"></div>
+        <div class="node" style="--i:1">Fetch Keywords</div><div class="wire"></div>
+        <div class="node" style="--i:2">AI Generate</div><div class="wire"></div>
+        <div class="node" style="--i:3">Format</div><div class="wire"></div>
+        <div class="node" style="--i:4">WordPress Publish</div><div class="wire"></div>
+        <div class="node" style="--i:5">Log</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <p class="lead">I help businesses automate repetitive work using Python and workflow tools. My focus is speed, accuracy, and systems that keep running without manual effort.</p>
+    <div class="grid3">
+      <article class="card glass"><div class="icon">⚙️</div><h3>What I do</h3><p><b>Automation &amp; AI.</b> I convert manual processes into automated pipelines with monitoring and error handling.</p></article>
+      <article class="card glass"><div class="icon">🧭</div><h3>How I work</h3><p><b>Process-first.</b> Requirements, mapping, build, test, optimize. I keep things scalable and maintainable.</p></article>
+      <article class="card glass"><div class="icon">📈</div><h3>Results</h3><p><b>Business impact.</b> Reduced workload, faster output, consistent quality, and measurable time savings.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="lead">Core stack and capabilities I use to build production-ready automations.</p>
+    <div class="skills">
+      <div class="skill glass"><h3>WordPress &amp; SEO</h3><div class="chips"><span class="chip">On-Page SEO</span><span class="chip">Technical SEO</span><span class="chip">WP Development</span><span class="chip">WordPress UI/UX</span></div></div>
+      <div class="skill glass"><h3>Python</h3><div class="chips"><span class="chip">Data Handling</span><span class="chip">APIs</span><span class="chip">Scripts</span></div></div>
+      <div class="skill glass"><h3>n8n</h3><div class="chips"><span class="chip">Workflows</span><span class="chip">Scheduling</span><span class="chip">Integrations</span></div></div>
+      <div class="skill glass"><h3>AI Integration</h3><div class="chips"><span class="chip">Content</span><span class="chip">NLP</span><span class="chip">Classification</span></div></div>
+      <div class="skill glass"><h3>Web Scraping</h3><div class="chips"><span class="chip">Extraction</span><span class="chip">Parsing</span></div></div>
+      <div class="skill glass"><h3>Data Processing</h3><div class="chips"><span class="chip">Cleaning</span><span class="chip">Transform</span></div></div>
+      <div class="skill glass"><h3>APIs</h3><div class="chips"><span class="chip">REST</span><span class="chip">Auth</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="lead">Selected work that shows real-world automation and AI usage.</p>
+    <div class="projects">
+      <article class="card glass big"><h3>AI Article Generator</h3><p>End-to-end pipeline: keywords, AI content, formatting, auto-publish to WordPress.</p><div class="tags"><span class="tag">n8n</span><span class="tag">AI</span><span class="tag">WP API</span></div></article>
+      <article class="card glass"><h3>CV Screening Tool</h3><p>Analyzes resumes and matches them to roles; flags mismatches in seconds.</p><div class="tags"><span class="tag">NLP</span><span class="tag">Classification</span></div></article>
+      <article class="card glass"><h3>Disease Prediction System</h3><p>ML models with evaluation (accuracy, precision, recall) and reporting dashboards.</p><div class="tags"><span class="tag">ML</span><span class="tag">Metrics</span></div></article>
+      <article class="card glass big"><h3>YouTube to SEO Article Tool</h3><p>Automated system that converts YouTube video links into fully SEO-optimized blog articles.</p><div class="tags"><span class="tag">AI</span><span class="tag">Automation</span></div></article>
+      <article class="card glass"><h3>Web Scraping Automation</h3><p>Extracts data from external websites, processes it, and generates structured outputs for business use.</p><div class="tags"><span class="tag">Scraping</span><span class="tag">Data</span></div></article>
+      <article class="card glass"><h3>AI Chatbot for Businesses</h3><p>Hybrid chatbot system with predefined answers and AI fallback using API integration.</p><div class="tags"><span class="tag">Chatbot</span><span class="tag">API</span></div></article>
+      <article class="card glass big"><h3>Data Processing Pipelines</h3><p>Automated workflows for collecting, cleaning, and transforming data for analytics and AI use.</p><div class="tags"><span class="tag">ETL</span><span class="tag">Automation</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="lead">Where I’ve built and shipped.</p>
+    <div class="timeline">
+      <div class="job glass"><h3>WordPress &amp; SEO Specialist</h3><p>2 years of experience building and optimizing WordPress websites. Improved search rankings using on-page, technical SEO, and content optimization strategies.</p></div>
+      <div class="job glass"><h3>Automation &amp; AI Developer</h3><p>Built scalable workflows for content, data, and business ops. Added logging, retries, and monitoring.</p></div>
+      <div class="job glass"><h3>AI Projects</h3><p>Delivered CV analyzer, article generator, and ML models with performance tracking.</p></div>
+      <div class="job glass"><h3>Workflow Automation Specialist</h3><p>Designed and deployed automation systems using n8n and APIs to eliminate manual tasks and improve efficiency.</p></div>
+      <div class="job glass"><h3>Data Processing &amp; Analysis</h3><p>Handled data collection, cleaning, transformation, and analysis for AI models and automation pipelines.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="lead">Have a process to automate? Share details and I’ll propose a solution.</p>
+    <div class="contact">
+      <form class="glass" id="form">
+        <label>Your name<input name="name" required autocomplete="name" placeholder="Jane Doe"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email" placeholder="you@company.com"></label>
+        <label>Project details<textarea name="msg" rows="5" required placeholder="What do you want to automate?"></textarea></label>
+        <button class="btn primary" type="submit" style="justify-self:start">Send message</button>
+        <small id="note" style="color:var(--muted)" aria-live="polite"></small>
+      </form>
+      <div class="direct glass">
+        <h3 style="font-size:1.2rem">Get in touch</h3>
+        <a class="line" href="mailto:usmanqureshideveloper@gmail.com"><span>Email</span>usmanqureshideveloper@gmail.com</a>
+        <a class="line" href="https://wa.me/923297812402" target="_blank" rel="noopener"><span>WhatsApp</span>+92 329 7812402</a>
+        <div class="badges"><span class="tag">Fast response</span><span class="tag">Clear scope</span><span class="tag">Reliable delivery</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>© <span id="y"></span> Usman Qureshi. Built to run without manual effort.</footer>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+// pointer-following highlight on glass
+document.addEventListener('pointermove',e=>{
+  const g=e.target.closest&&e.target.closest('.glass');
+  if(!g)return;const r=g.getBoundingClientRect();
+  g.style.setProperty('--mx',(e.clientX-r.left)+'px');g.style.setProperty('--my',(e.clientY-r.top)+'px');
+});
+// theme toggle
+const root=document.documentElement;
+document.getElementById('theme').onclick=()=>{
+  const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+  root.dataset.theme=dark?'light':'dark';
+};
+// contact form opens the visitor's email app (no backend needed)
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=new FormData(e.target);
+  const body=`Name: ${f.get('name')}\nEmail: ${f.get('email')}\n\n${f.get('msg')}`;
+  location.href='mailto:usmanqureshideveloper@gmail.com?subject='+encodeURIComponent('Project inquiry from '+f.get('name'))+'&body='+encodeURIComponent(body);
+  document.getElementById('note').textContent='Opening your email app. You can also message on WhatsApp.';
+});
+
+// scroll progress bar
+const bar=document.createElement('div');bar.className='progress';document.body.appendChild(bar);
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.transform='scaleX('+(h.scrollTop/((h.scrollHeight-h.clientHeight)||1))+')'},{passive:true});
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!still){
+  // stats count up once
+  document.querySelectorAll('.stat b').forEach(b=>{
+    const n=+b.dataset.n,suf=b.textContent.replace(/[0-9]/g,''),t0=performance.now()+500;
+    b.textContent='0'+suf;
+    (function tick(t){const k=Math.min(Math.max((t-t0)/1200,0),1);b.textContent=Math.round(n*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(tick)})(performance.now());
+  });
+  // reveal on scroll
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(en=>{
+      if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}
+    }),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll('section:not(.hero) h2,section:not(.hero) .lead,.card,.skill,.job,form,.direct').forEach(el=>{
+      const i=[...el.parentNode.children].indexOf(el);
+      el.style.setProperty('--d',(i%3)*80+'ms');el.classList.add('rv');io.observe(el);
+    });
+  }
+}
+// highlight the nav link of the section in view
+if('IntersectionObserver' in window){
+  const links=[...document.querySelectorAll('.links a')];
+  const so=new IntersectionObserver(es=>es.forEach(en=>{
+    if(!en.isIntersecting)return;
+    links.forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+en.target.id));
+  }),{rootMargin:'-45% 0px -50% 0px'});
+  links.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)so.observe(t)});
+}
+
+// ===== smoother interface + extra motion =====
+const nav=document.querySelector('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});
+if(!still){
+  // headline: split into words
+  const h1=document.querySelector('.hero h1');
+  h1.setAttribute('aria-label',h1.textContent);h1.classList.add('split');
+  h1.innerHTML=h1.textContent.trim().split(/\s+/).map((w,i)=>'<span class="w" aria-hidden="true"><span style="--w:'+i+'">'+w+'</span></span>').join(' ');
+
+  const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(fine){
+    // tilt cards
+    document.querySelectorAll('.projects .card,.grid3 .card,.skill').forEach(el=>{
+      el.classList.add('tilt');
+      el.addEventListener('pointermove',e=>{
+        const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+        el.classList.add('moving');el.style.setProperty('--ry',(x*7)+'deg');el.style.setProperty('--rx',(-y*7)+'deg');
+      });
+      el.addEventListener('pointerleave',()=>{el.classList.remove('moving');el.style.setProperty('--ry','0deg');el.style.setProperty('--rx','0deg')});
+    });
+    // magnetic buttons
+    document.querySelectorAll('.btn').forEach(b=>{
+      b.addEventListener('pointermove',e=>{
+        const r=b.getBoundingClientRect();
+        b.style.setProperty('translate',((e.clientX-r.left-r.width/2)*.22)+'px '+((e.clientY-r.top-r.height/2)*.3)+'px');
+      });
+      b.addEventListener('pointerleave',()=>b.style.removeProperty('translate'));
+    });
+  }
+  // background orbs drift with the pointer and the scroll
+  const bg=document.querySelector('.bg');let tx=0,ty=0,cx=0,cy=0,ts=0,cs=0,run=false;
+  const loop=()=>{
+    cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;cs+=(ts-cs)*.08;
+    bg.style.setProperty('--px',cx.toFixed(2));bg.style.setProperty('--py',cy.toFixed(2));bg.style.setProperty('--sy',cs.toFixed(2));
+    run=Math.abs(tx-cx)+Math.abs(ty-cy)+Math.abs(ts-cs)>.05;
+    if(run)requestAnimationFrame(loop);
+  };
+  const kick=()=>{if(!run){run=true;requestAnimationFrame(loop)}};
+  addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*50;ty=(e.clientY/innerHeight-.5)*50;kick()},{passive:true});
+  addEventListener('scroll',()=>{ts=-scrollY*.06;kick()},{passive:true});
+}
+</script>
+</body>
+</html>
